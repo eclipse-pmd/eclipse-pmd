@@ -18,6 +18,7 @@ import org.eclipse.core.resources.IProject;
 import org.eclipse.core.resources.IWorkspace;
 import org.eclipse.core.resources.IWorkspaceRoot;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.io.TempDir;
 
 import ch.acanda.eclipse.pmd.domain.Location;
 import ch.acanda.eclipse.pmd.domain.LocationContext;
@@ -28,27 +29,21 @@ import ch.acanda.eclipse.pmd.domain.LocationContext;
 @SuppressWarnings({ "java:S5443", "PMD.AvoidDuplicateLiterals" })
 public class LocationResolverTest {
 
-    private static final String XML = ".xml";
-
     /**
      * Verifies that {@link LocationResolver#resolveIfExists(Location, IProject)} resolves the loacation in a file
      * system context correctly.
      */
     @Test
-    public void resolveIfExistsFileSystemLocation() throws IOException {
-        final Path ruleSetFile = Files.createTempFile(LocationResolverTest.class.getSimpleName(), XML);
-        try {
-            final Location location = new Location(ruleSetFile.toString(), LocationContext.FILE_SYSTEM);
-            final IProject project = mock(IProject.class);
+    public void resolveIfExistsFileSystemLocation(@TempDir final Path tempDirectory) throws IOException {
+        final Path ruleSetFile = Files.createFile(tempDirectory.resolve("pmd.xml"));
+        final Location location = new Location(ruleSetFile.toString(), LocationContext.FILE_SYSTEM);
+        final IProject project = mock(IProject.class);
 
-            final Optional<String> result = LocationResolver.resolveIfExists(location, project);
+        final Optional<String> result = LocationResolver.resolveIfExists(location, project);
 
-            assertTrue(result.isPresent(), "A valid file system location should resolve");
-            assertEquals(ruleSetFile.toString(), result.get(),
-                    "The resolved location in a file system context should be the provided location");
-        } finally {
-            Files.deleteIfExists(ruleSetFile);
-        }
+        assertTrue(result.isPresent(), "A valid file system location should resolve");
+        assertEquals(ruleSetFile.toString(), result.get(),
+                "The resolved location in a file system context should be the provided location");
     }
 
     /**
@@ -84,20 +79,16 @@ public class LocationResolverTest {
      * context correctly.
      */
     @Test
-    public void resolveIfExistsRemoteLocation() throws IOException {
-        final Path ruleSetFile = Files.createTempFile(LocationResolverTest.class.getSimpleName(), XML);
-        try {
-            final Location location = new Location(ruleSetFile.toUri().toString(), LocationContext.REMOTE);
-            final IProject project = mock(IProject.class);
+    public void resolveIfExistsRemoteLocation(@TempDir final Path tempDirectory) throws IOException {
+        final Path ruleSetFile = Files.createFile(tempDirectory.resolve("pmd.xml"));
+        final Location location = new Location(ruleSetFile.toUri().toString(), LocationContext.REMOTE);
+        final IProject project = mock(IProject.class);
 
-            final Optional<String> result = LocationResolver.resolveIfExists(location, project);
+        final Optional<String> result = LocationResolver.resolveIfExists(location, project);
 
-            assertTrue(result.isPresent(), "A valid remote location should resolve");
-            assertEquals(ruleSetFile.toUri().toString(), result.get(),
-                    "The resolved location in a remote context should be the provided location");
-        } finally {
-            Files.deleteIfExists(ruleSetFile);
-        }
+        assertTrue(result.isPresent(), "A valid remote location should resolve");
+        assertEquals(ruleSetFile.toUri().toString(), result.get(),
+                "The resolved location in a remote context should be the provided location");
     }
 
     /**
@@ -133,21 +124,17 @@ public class LocationResolverTest {
      * context correctly.
      */
     @Test
-    public void resolveIfExistsProjectLocation() throws URISyntaxException, IOException {
-        final Path ruleSetFile = Files.createTempFile(LocationResolverTest.class.getSimpleName(), XML);
-        try {
-            final Location location = new Location(ruleSetFile.getFileName().toString(), LocationContext.PROJECT);
-            final IProject project = mock(IProject.class);
-            when(project.getLocationURI()).thenReturn(ruleSetFile.getParent().toUri());
+    public void resolveIfExistsProjectLocation(@TempDir final Path tempDirectory) throws URISyntaxException, IOException {
+        final Path ruleSetFile = Files.createFile(tempDirectory.resolve("pmd.xml"));
+        final Location location = new Location(ruleSetFile.getFileName().toString(), LocationContext.PROJECT);
+        final IProject project = mock(IProject.class);
+        when(project.getLocationURI()).thenReturn(ruleSetFile.getParent().toUri());
 
-            final Optional<String> result = LocationResolver.resolveIfExists(location, project);
+        final Optional<String> result = LocationResolver.resolveIfExists(location, project);
 
-            assertTrue(result.isPresent(), "A valid project location should resolve");
-            assertEquals(ruleSetFile.toString(), result.get(),
-                    "The resolved location in a project context should be the provided location appended to the project location");
-        } finally {
-            Files.deleteIfExists(ruleSetFile);
-        }
+        assertTrue(result.isPresent(), "A valid project location should resolve");
+        assertEquals(ruleSetFile.toString(), result.get(),
+                "The resolved location in a project context should be the provided location appended to the project location");
     }
 
     /**
@@ -185,26 +172,22 @@ public class LocationResolverTest {
      * context correctly.
      */
     @Test
-    public void resolveIfExistsWorkspaceLocation() throws URISyntaxException, IOException {
-        final Path ruleSetFile = Files.createTempFile(LocationResolverTest.class.getSimpleName(), XML);
-        try {
-            final Location location = new Location("project/" + ruleSetFile.getFileName().toString(), LocationContext.WORKSPACE);
-            final IProject project = mock(IProject.class);
-            final IWorkspace workspace = mock(IWorkspace.class);
-            final IWorkspaceRoot workspaceRoot = mock(IWorkspaceRoot.class);
-            when(project.getWorkspace()).thenReturn(workspace);
-            when(workspace.getRoot()).thenReturn(workspaceRoot);
-            when(workspaceRoot.getProject("project")).thenReturn(project);
-            when(project.getLocationURI()).thenReturn(ruleSetFile.getParent().toUri());
+    public void resolveIfExistsWorkspaceLocation(@TempDir final Path tempDirectory) throws URISyntaxException, IOException {
+        final Path ruleSetFile = Files.createFile(tempDirectory.resolve("pmd.xml"));
+        final Location location = new Location("project/" + ruleSetFile.getFileName().toString(), LocationContext.WORKSPACE);
+        final IProject project = mock(IProject.class);
+        final IWorkspace workspace = mock(IWorkspace.class);
+        final IWorkspaceRoot workspaceRoot = mock(IWorkspaceRoot.class);
+        when(project.getWorkspace()).thenReturn(workspace);
+        when(workspace.getRoot()).thenReturn(workspaceRoot);
+        when(workspaceRoot.getProject("project")).thenReturn(project);
+        when(project.getLocationURI()).thenReturn(ruleSetFile.getParent().toUri());
 
-            final Optional<String> result = LocationResolver.resolveIfExists(location, project);
+        final Optional<String> result = LocationResolver.resolveIfExists(location, project);
 
-            assertTrue(result.isPresent(), "A valid workspace location should resolve");
-            assertEquals(ruleSetFile.toString(), result.get(),
-                    "The resolved location in a workspace context should be the provided location appended to the workspace location");
-        } finally {
-            Files.deleteIfExists(ruleSetFile);
-        }
+        assertTrue(result.isPresent(), "A valid workspace location should resolve");
+        assertEquals(ruleSetFile.toString(), result.get(),
+                "The resolved location in a workspace context should be the provided location appended to the workspace location");
     }
 
     /**

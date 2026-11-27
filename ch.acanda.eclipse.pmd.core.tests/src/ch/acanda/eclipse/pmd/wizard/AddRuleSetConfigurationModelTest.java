@@ -1,6 +1,6 @@
 package ch.acanda.eclipse.pmd.wizard;
 
-import static org.junit.jupiter.api.Assertions.fail;
+import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.mockito.ArgumentMatchers.anyString;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.when;
@@ -10,6 +10,7 @@ import java.io.InputStream;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.StandardCopyOption;
+import java.util.function.Supplier;
 
 import org.eclipse.core.resources.IProject;
 import org.eclipse.core.resources.IWorkspace;
@@ -48,11 +49,11 @@ public class AddRuleSetConfigurationModelTest {
 
         model.validate(AddRuleSetConfigurationModel.LOCATION, validationResult);
 
-        if (validationResult.hasErrors()) {
-            final String msg = "The validation should not result in any errors "
-                    + "if the project is located outside the workspace. First error: ";
-            fail(msg + validationResult.getFirstErrorMessage());
-        }
+        final Supplier<String> msg =
+                () -> "The validation should not result in any errors if the project is located outside the workspace. First error: "
+                        + validationResult.getFirstErrorMessage();
+        assertFalse(validationResult.hasErrors(), msg);
+
     }
 
     public Path createRuleSetFile(final Path folder) throws IOException {
