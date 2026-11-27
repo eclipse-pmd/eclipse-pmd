@@ -151,6 +151,7 @@ public abstract class ASTQuickFixTestCase<T extends ASTQuickFix<? extends ASTNod
 
     @ParameterizedTest
     @MethodSource("getTestData")
+    @SuppressWarnings("PMD.ControlFlowInTest")
     public void shouldReturnExpectedIcon(final TestParameters params) throws IllegalAccessException, NoSuchFieldException {
         final ImageDescriptor imageDescriptor = getQuickFix(params).getImageDescriptor();
         if (params.expectedImage.isPresent()) {
@@ -163,6 +164,7 @@ public abstract class ASTQuickFixTestCase<T extends ASTQuickFix<? extends ASTNod
 
     @ParameterizedTest
     @MethodSource("getTestData")
+    @SuppressWarnings("PMD.ControlFlowInTest")
     public void shouldReturnExpectedLabel(final TestParameters params) {
         final String label = getQuickFix(params).getLabel();
         if (params.expectedLabel.isPresent()) {
@@ -174,6 +176,7 @@ public abstract class ASTQuickFixTestCase<T extends ASTQuickFix<? extends ASTNod
 
     @ParameterizedTest
     @MethodSource("getTestData")
+    @SuppressWarnings("PMD.ControlFlowInTest")
     public void shouldReturnExpectedDescription(final TestParameters params) {
         final String description = getQuickFix(params).getDescription();
         if (params.expectedDescription.isPresent()) {
