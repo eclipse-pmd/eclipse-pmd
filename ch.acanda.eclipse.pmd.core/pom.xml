@@ -201,6 +201,11 @@ http://www.eclipse.org/legal/epl-v10.html -->
                                     <version>3.22.0</version>
                                 </artifactItem>
                                 <artifactItem>
+                                    <groupId>commons-io</groupId>
+                                    <artifactId>commons-io</artifactId>
+                                    <version>2.22.0</version>
+                                </artifactItem>
+                                <artifactItem>
                                     <groupId>com.github.oowekyala.ooxml</groupId>
                                     <artifactId>nice-xml-messages</artifactId>
                                     <version>3.1</version>
