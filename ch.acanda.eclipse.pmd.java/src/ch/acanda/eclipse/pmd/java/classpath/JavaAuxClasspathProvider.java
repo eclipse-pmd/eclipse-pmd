@@ -1,5 +1,6 @@
 package ch.acanda.eclipse.pmd.java.classpath;
 
+import java.io.File;
 import java.net.MalformedURLException;
 import java.util.ArrayList;
 import java.util.Collection;
@@ -119,10 +120,10 @@ public class JavaAuxClasspathProvider implements PMDAuxClasspathProvider {
         ) {
             final int kind = entry.getEntryKind();
             if (kind == IClasspathEntry.CPE_SOURCE) {
-                return toClasspathEntry(entry.getOutputLocation());
+                return toClasspathEntry(project, entry.getOutputLocation());
             }
             if (kind == IClasspathEntry.CPE_LIBRARY && !isDependencyJRE(entry, isRootProject)) {
-                return toClasspathEntry(entry.getPath());
+                return toClasspathEntry(project, entry.getPath());
             }
             if (kind == IClasspathEntry.CPE_PROJECT) {
                 final IProject cpProject =
@@ -140,9 +141,16 @@ public class JavaAuxClasspathProvider implements PMDAuxClasspathProvider {
             return !isRootProject && ("jrt-fs.jar".equals(last) || "rt.jar".equals(last));
         }
 
-        private Stream<String> toClasspathEntry(final IPath path) {
+        private Stream<String> toClasspathEntry(final IJavaProject project, final IPath path) {
             if (path != null) {
-                return Stream.of(path.toFile().getAbsolutePath());
+                final File file = path.toFile();
+                if (file.exists()) {
+                    return Stream.of(file.getAbsolutePath());
+                }
+                final IPath location = project.getProject().getWorkspace().getRoot().getFile(path).getRawLocation();
+                if (location != null) {
+                    return Stream.of(location.toFile().getAbsolutePath());
+                }
             }
             return Stream.empty();
         }
