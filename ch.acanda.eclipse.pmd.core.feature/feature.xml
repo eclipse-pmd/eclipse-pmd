@@ -2,7 +2,7 @@
 <feature
       id="ch.acanda.eclipse.pmd.core.feature"
       label="eclipse-pmd Core (Mandatory)"
-      version="5.2.1.qualifier"
+      version="5.2.2.qualifier"
       provider-name="Philip Graf">
 
    <description url="https://eclipse-pmd.github.io">
