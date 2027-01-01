@@ -4,15 +4,10 @@ import org.eclipse.swt.events.SelectionEvent;
 import org.eclipse.swt.events.SelectionListener;
 
 /**
- * Default implementation of {@link SelectionListener} with {@link #widgetSelected(SelectionEvent)} calling
- * {@link #widgetDefaultSelected(SelectionEvent)} and vice versa so only one of them needs to be implemented.
+ * Default implementation of {@link SelectionListener} with {@link #widgetDefaultSelected(SelectionEvent)} calling
+ * {@link #widgetSelected(SelectionEvent)} so only {@link #widgetSelected(SelectionEvent)} needs to be implemented.
  */
-public class SelectionAdapter implements SelectionListener {
-
-    @Override
-    public void widgetSelected(final SelectionEvent e) {
-        widgetDefaultSelected(e);
-    }
+public abstract class SelectionAdapter implements SelectionListener {
 
     @Override
     public void widgetDefaultSelected(final SelectionEvent e) {
