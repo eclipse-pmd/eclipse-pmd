@@ -104,7 +104,6 @@ class AddRuleSetConfigurationModel extends ViewModel {
     }
 
     private void setRules(final List<Rule> rules) {
-        assert rules != null;
         setProperty(RULES, this.rules, this.rules = rules);
     }
 

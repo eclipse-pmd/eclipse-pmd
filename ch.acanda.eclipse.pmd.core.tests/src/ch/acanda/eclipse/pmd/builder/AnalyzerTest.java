@@ -382,7 +382,7 @@ public class AnalyzerTest {
     }
 
     private String getAllRuleSetRefIds(final String language) throws IOException {
-        final String categories = "/category/" + language + "/categories.properties";
+        final String categories = "/META-INF/pmd/category/" + language + "/categories.properties";
         try (InputStream in = PmdAnalysis.class.getResourceAsStream(categories)) {
             assertNotNull(in, "Resource " + categories + " not found");
             final Properties properties = new Properties();

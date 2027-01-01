@@ -129,15 +129,15 @@ public final class RuleSetsCache {
         @Override
         public void propertyChange(final PropertyChangeEvent event) {
 
-            if (event instanceof AddElementPropertyChangeEvent) {
+            if (event instanceof final AddElementPropertyChangeEvent changeEvent) {
                 // A project has been added. Add a listener to invalidate its cache entry when its rule sets change
-                final ProjectModel projectModel = (ProjectModel) ((AddElementPropertyChangeEvent) event).getAddedElement();
+                final ProjectModel projectModel = (ProjectModel) changeEvent.getAddedElement();
                 projectModel.addPropertyChangeListener(/* RULESETS_PROPERTY, */projectModelListener);
                 startWatchingRuleSetFiles(projectModel);
 
-            } else if (event instanceof RemoveElementPropertyChangeEvent) {
+            } else if (event instanceof final RemoveElementPropertyChangeEvent changeEvent) {
                 // A project has been removed. Invalidate it's cache entry to release the cached resources.
-                final ProjectModel projectModel = (ProjectModel) ((RemoveElementPropertyChangeEvent) event).getRemovedElement();
+                final ProjectModel projectModel = (ProjectModel) changeEvent.getRemovedElement();
                 invalidate(projectModel.getProjectName());
                 projectModel.removePropertyChangeListener(RULESETS_PROPERTY, projectModelListener);
                 stopWatchingRuleSetFiles(projectModel);

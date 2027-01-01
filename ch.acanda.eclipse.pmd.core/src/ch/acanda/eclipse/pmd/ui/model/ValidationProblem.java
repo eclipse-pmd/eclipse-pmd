@@ -11,7 +11,6 @@ public class ValidationProblem {
     }
 
     public ValidationProblem(final String propertyName, final Severity severity, final String message) {
-        assert propertyName != null && severity != null && message != null;
         this.propertyName = propertyName;
         this.severity = severity;
         this.message = message;
