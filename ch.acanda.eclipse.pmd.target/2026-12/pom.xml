@@ -9,9 +9,9 @@
     </parent>
 
     <groupId>ch.acanda.eclipse.pmd</groupId>
-    <artifactId>2025-12</artifactId>
+    <artifactId>2026-12</artifactId>
     <packaging>eclipse-target-definition</packaging>
-    <name>eclipse-pmd target definition for Eclipse 2025-12</name>
+    <name>eclipse-pmd target definition for Eclipse 2026-12</name>
 
     <properties>
         <root-dir>${project.basedir}/../..</root-dir>
@@ -31,7 +31,7 @@
                         </goals>
                         <configuration>
                             <targetFiles>
-                                <param>2025-12.target</param>
+                                <param>2026-12.target</param>
                             </targetFiles>
                             <failOnError>true</failOnError>
                         </configuration>

@@ -18,6 +18,7 @@
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
         <maven.build.timestamp.format>yyyy</maven.build.timestamp.format>
         <build-year>${maven.build.timestamp}</build-year>
+        <java-version>${java.version}</java-version>
     </properties>
 
     <build>

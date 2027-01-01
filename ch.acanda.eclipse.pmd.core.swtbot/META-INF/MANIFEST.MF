@@ -7,8 +7,8 @@ Bundle-Vendor: Philip Graf
 Fragment-Host: ch.acanda.eclipse.pmd.core
 Bundle-RequiredExecutionEnvironment: JavaSE-25
 Require-Bundle: org.eclipse.swtbot.eclipse.finder;bundle-version="4.3.0",
- org.eclipse.ui.ide;bundle-version="3.22.800",
+ org.eclipse.ui.ide;bundle-version="3.23.0",
  org.slf4j.api;bundle-version="1.7.30",
  org.hamcrest.core;bundle-version="2.2.0",
- junit-jupiter-api;bundle-version="[5.14.1,6.0.0)"
+ junit-jupiter-api;bundle-version="[6.0.3,7.0.0)"
 Automatic-Module-Name: ch.acanda.eclipse.pmd.core.swtbot

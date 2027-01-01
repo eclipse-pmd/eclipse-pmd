@@ -25,19 +25,7 @@
                 </property>
             </activation>
             <modules>
-                <module>2025-12</module>
-            </modules>
-        </profile>
-        <profile>
-            <id>eclipse-2025-12</id>
-            <activation>
-                <property>
-                    <name>eclipse-release</name>
-                    <value>2025-12</value>
-                </property>
-            </activation>
-            <modules>
-                <module>2025-12</module>
+                <module>2026-03</module>
             </modules>
         </profile>
         <profile>
@@ -74,6 +62,18 @@
             </activation>
             <modules>
                 <module>2026-09</module>
+            </modules>
+        </profile>
+        <profile>
+            <id>eclipse-2026-12</id>
+            <activation>
+                <property>
+                    <name>eclipse-release</name>
+                    <value>2026-12</value>
+                </property>
+            </activation>
+            <modules>
+                <module>2026-12</module>
             </modules>
         </profile>
     </profiles>
